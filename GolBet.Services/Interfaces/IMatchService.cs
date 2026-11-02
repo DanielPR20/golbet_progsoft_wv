@@ -7,7 +7,7 @@ namespace GolBet.Services.Interfaces;
 public interface IMatchService
 {
     /// <summary>Match board: all active matches ordered by date.</summary>
-    Task<IEnumerable<MatchDto>> GetBoardAsync(MatchStatus? status = null, string? search = null);
+    Task<IEnumerable<MatchDto>> GetBoardAsync(MatchStatus? status = null, string? search = null); //Se agrega parametro search en la cartelera, para que reciba un string.
     Task<MatchDetailDto?> GetDetailAsync(int id);
     Task<MatchFormDto?> GetForEditAsync(int id);
     Task CreateAsync(MatchFormDto dto);

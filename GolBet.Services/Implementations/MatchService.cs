@@ -20,7 +20,7 @@ public class MatchService : IMatchService
         _mapper = mapper;
     }
 
-    public async Task<IEnumerable<MatchDto>> GetBoardAsync(MatchStatus? status = null, string? search = null)
+    public async Task<IEnumerable<MatchDto>> GetBoardAsync(MatchStatus? status = null, string? search = null) //se recibe la variable search y se manda al repo
     {
         var matches = await _matchRepository.GetAllWithTeamsAsync(status, search);
         var mapped = _mapper.Map<IEnumerable<MatchDto>>(matches);

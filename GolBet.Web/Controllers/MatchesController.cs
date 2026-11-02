@@ -23,7 +23,7 @@ public class MatchesController : Controller
     // GET /Matches                         -> todos los partidos
     // GET /Matches?status= Scheduled        -> cartelera filtrada por estado
     // GET /Matches?search= nombre equipo        -> cartelera filtrada por equipo
-    public async Task<IActionResult> Index(MatchStatus? status, string? search)
+    public async Task<IActionResult> Index(MatchStatus? status, string? search) //recibe el parametro search de la vista Index, lo envia al servicio y se guarda en ViewBag para que se mantenga en la vista.
     {
         ViewBag.CurrentStatus = status;
         ViewBag.CurrentSearch = search;
