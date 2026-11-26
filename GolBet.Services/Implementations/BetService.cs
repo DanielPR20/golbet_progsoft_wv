@@ -1,4 +1,5 @@
 ﻿// GolBet.Services/Implementations/BetService.cs
+using Microsoft.Extensions.Logging;
 using AutoMapper;
 using GolBet.Entities;
 using GolBet.Entities.Enums;
@@ -16,16 +17,19 @@ public class BetService : IBetService
     private readonly UserManager<AppUser> _userManager;
     private readonly IMapper _mapper;
 
+    private readonly ILogger<BetService> _logger;
+
     public BetService(
         IBetRepository betRepository,
         IMatchRepository matchRepository,
         UserManager<AppUser> userManager,
-        IMapper mapper)
+        IMapper mapper, ILogger<BetService> logger)
     {
         _betRepository = betRepository;
         _matchRepository = matchRepository;
         _userManager = userManager;
         _mapper = mapper;
+        _logger = logger;
     }
 
     public async Task PlaceBetAsync(string userId, BetFormDto dto)
@@ -34,7 +38,7 @@ public class BetService : IBetService
         var match = await _matchRepository.GetByIdAsync(dto.MatchId);
         if (match is null || !match.IsActive)
             throw new InvalidOperationException("El partido no existe.");
-
+        
         if (match.Status != MatchStatus.Scheduled || match.Date <= DateTime.UtcNow)
             throw new InvalidOperationException(
                 "Este partido ya no acepta apuestas.");
@@ -77,6 +81,12 @@ public class BetService : IBetService
         };
 
         await _betRepository.AddAsync(bet);   // SaveChangesAsync happens here
+
+        _logger.LogInformation(
+    "Bet placed: user {UserId} bet {Amount} on {Pick} " +
+    "for match {MatchId} at odds {Odds}",
+    userId, dto.Amount, dto.Pick, dto.MatchId, oddsAtPlacement);
+
     }
 
     public async Task<IEnumerable<BetDto>> GetMyBetsAsync(string userId)
